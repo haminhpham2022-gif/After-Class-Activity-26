@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes in Javascript</title>
+</head>
+<body>
+    <p id="output"></p>
+
+    <script>
+        class Profile {
+            constructor(name, age) {
+                this.name = name;
+                this.age = age;
+            }
+
+            present() {
+                return 'My name is ' + this.name + ', I am ' + this.age;
+            }
+        }
+
+        class Child extends Profile{
+            constructor(name, age, school) {
+                super(name, age);
+                this.school = school;
+            }
+
+            show() {
+                return this.present() + ' and I go to ' + this.school;
+                }
+        }
+
+        let person = new Child("Penguin", 17, "Eagleton HS");
+        document.getElementById('output').innerHTML = person.show();
+    </script>
+</body>
+</html>
